@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ডেন্টাল কেয়ার এন্ড কিওর সেন্টার | Dental Care &amp; Cure Center</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="loginScreen" class="login-screen show">
+    <div class="login-box">
+      <div class="login-header">
+        <h2>ডেন্টাল কেয়ার এন্ড কিওর সেন্টার</h2>
+        <p>Dental Care &amp; Cure Center • শিরোমনি বাজার, খুলনা</p>
+        <p id="loginModeHint" class="login-hint"></p>
+      </div>
+
+      <div class="form-group">
+        <label>ইমেইল বা ফোন নম্বর / Email or Phone *</label>
+        <input type="text" id="loginIdentifier" placeholder="01918577978 অথবা email@example.com" />
+      </div>
+
+      <div class="form-group">
+        <label>পাসওয়ার্ড / Password *</label>
+        <input type="password" id="loginPassword" placeholder="পাসওয়ার্ড লিখুন / Enter password" />
+      </div>
+
+      <button class="btn btn-primary btn-full" onclick="handleLoginSubmit()">
+        🔐 লগইন করুন / Login
+      </button>
+
+      <p id="loginError" class="login-error"></p>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand-box">
+        <h2>ডেন্টাল কেয়ার এন্ড কিওর সেন্টার</h2>
+        <p>Dental Care &amp; Cure Center</p>
+        <p>পরিচালনায়: মোঃ সাহাব উদ্দিন</p>
+        <p>শিরোমনি বাজার, খানজাহান আলী, খুলনা</p>
+        <p>📞 01918577978, 01618577978</p>
+      </div>
+      <div class="nav-list">
+        <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 ড্যাশবোর্ড / Dashboard</button>
+        <button class="nav-btn" data-tab="patients" onclick="switchTab('patients')">🧑‍⚕️ রোগী / Patients</button>
+        <button class="nav-btn" data-tab="appointments" onclick="switchTab('appointments')">📅 শিডিউল / Appointments</button>
+        <button class="nav-btn" data-tab="chart" onclick="switchTab('chart')">🦷 ডেন্টাল চার্ট / Dental Chart</button>
+        <button class="nav-btn" data-tab="rx" onclick="switchTab('rx')">📝 প্রেসক্রিপশন ও বিলিং / Rx &amp; Billing</button>
+        <button class="nav-btn" data-tab="catalog" onclick="switchTab('catalog')">💊 ক্যাটালগ / Catalog</button>
+        <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">⚙️ সেটিংস ও সিঙ্ক / Settings &amp; Sync</button>
+      </div>
+      <div class="sidebar-footer">
+        <div id="sidebarUserText">অ্যাকাউন্ট: সেট করা হয়নি</div>
+        <div id="sidebarSyncText">সিঙ্ক: লোকাল মোড</div>
+      </div>
+    </aside>
+
+    <div id="mainWrap" class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle no-print" onclick="toggleSidebar()">☰</button>
+          <div>
+            <div class="topbar-title">ডেন্টাল কেয়ার এন্ড কিওর সেন্টার</div>
+            <div class="topbar-sub" id="topbarAccountSub">Primary Dental Care</div>
+          </div>
+        </div>
+        <div class="topbar-actions no-print">
+          <span id="topSyncBadge" class="badge-status">Offline Ready</span>
+          <button class="btn btn-sm" onclick="logoutApp()">🚪 লগআউট / Logout</button>
+        </div>
+      </header>
+
+      <main class="content" id="appContent"></main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
